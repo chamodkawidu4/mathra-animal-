@@ -1,0 +1,2125 @@
+<!DOCTYPE html>
+<html lang="si" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Mathra Animal - Sri Lanka's Premium Animal Marketplace. Buy and explore amazing animals.">
+<meta name="keywords" content="animals, marketplace, buy animals, Sri Lanka, Mathra Animal">
+<title>Mathra Animal | Premium Animal Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Rajdhani:wght@300;400;500;600;700&family=Noto+Sans+Sinhala:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================
+   CSS VARIABLES & THEME
+============================================ */
+:root {
+  --dark-bg: #050714;
+  --dark-bg2: #080c20;
+  --dark-bg3: #0d1235;
+  --blue-deep: #0a1628;
+  --blue-mid: #1a2a6c;
+  --blue-bright: #1e3a8a;
+  --purple-deep: #2d1b69;
+  --purple-mid: #4c1d95;
+  --purple-bright: #7c3aed;
+  --purple-glow: #8b5cf6;
+  --gold: #f59e0b;
+  --gold-light: #fcd34d;
+  --gold-bright: #fbbf24;
+  --gold-glow: rgba(245,158,11,0.4);
+  --white: #ffffff;
+  --gray-light: #e2e8f0;
+  --gray-mid: #94a3b8;
+  --gray-dark: #334155;
+  --glass-bg: rgba(255,255,255,0.05);
+  --glass-border: rgba(255,255,255,0.1);
+  --glass-bg-gold: rgba(245,158,11,0.08);
+  --shadow-gold: 0 0 40px rgba(245,158,11,0.3);
+  --shadow-purple: 0 0 40px rgba(124,58,237,0.3);
+  --shadow-blue: 0 0 40px rgba(30,58,138,0.4);
+  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  --font-display: 'Cormorant Garamond', serif;
+  --font-body: 'Rajdhani', sans-serif;
+  --font-sinhala: 'Noto Sans Sinhala', sans-serif;
+}
+
+[data-theme="light"] {
+  --dark-bg: #f0f4ff;
+  --dark-bg2: #e8eeff;
+  --dark-bg3: #dde6ff;
+  --glass-bg: rgba(255,255,255,0.7);
+  --glass-border: rgba(30,58,138,0.2);
+  --white: #0a1628;
+  --gray-light: #1e3a8a;
+  --gray-mid: #334155;
+}
+
+/* ============================================
+   RESET & BASE
+============================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-body);
+  background: var(--dark-bg);
+  color: var(--white);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom Cursor */
+.cursor {
+  width: 12px; height: 12px;
+  background: var(--gold);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 99999;
+  transform: translate(-50%, -50%);
+  transition: width 0.2s, height 0.2s, background 0.2s;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  width: 40px; height: 40px;
+  border: 2px solid rgba(245,158,11,0.5);
+  border-radius: 50%;
+  position: fixed; top: 0; left: 0;
+  pointer-events: none; z-index: 99998;
+  transform: translate(-50%, -50%);
+  transition: all 0.15s ease;
+}
+body:hover .cursor { opacity: 1; }
+a:hover ~ .cursor, button:hover ~ .cursor { width: 20px; height: 20px; }
+
+/* ============================================
+   LOADING SCREEN
+============================================ */
+#loading-screen {
+  position: fixed; inset: 0; z-index: 9999;
+  background: var(--dark-bg);
+  display: flex; align-items: center; justify-content: center;
+  flex-direction: column; gap: 24px;
+  transition: opacity 0.8s ease;
+}
+.loading-logo {
+  font-family: var(--font-display);
+  font-size: 3rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--gold), var(--purple-glow), var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: shimmer 2s linear infinite;
+}
+.loading-paw {
+  font-size: 3rem;
+  animation: bounce 0.6s ease-in-out infinite alternate;
+}
+.loading-bar-wrap {
+  width: 280px; height: 3px;
+  background: rgba(255,255,255,0.1);
+  border-radius: 99px; overflow: hidden;
+}
+.loading-bar {
+  height: 100%;
+  background: linear-gradient(90deg, var(--purple-bright), var(--gold));
+  border-radius: 99px;
+  animation: loadBar 2.2s ease forwards;
+}
+@keyframes loadBar { from { width: 0; } to { width: 100%; } }
+@keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-12px); } }
+@keyframes shimmer { to { background-position: 200% center; } }
+
+/* ============================================
+   NAVBAR
+============================================ */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  padding: 16px 5%;
+  display: flex; align-items: center; justify-content: space-between;
+  background: rgba(5,7,20,0.7);
+  backdrop-filter: blur(24px);
+  border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+nav.scrolled {
+  background: rgba(5,7,20,0.95);
+  padding: 10px 5%;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.5);
+}
+.nav-logo {
+  display: flex; align-items: center; gap: 12px;
+  text-decoration: none;
+}
+.nav-logo-icon {
+  width: 44px; height: 44px;
+  background: linear-gradient(135deg, var(--purple-mid), var(--blue-mid));
+  border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+  box-shadow: var(--shadow-purple);
+  transition: var(--transition);
+}
+.nav-logo-icon:hover { transform: rotate(10deg) scale(1.1); }
+.nav-logo-text {
+  font-family: var(--font-display);
+  font-size: 1.5rem; font-weight: 700;
+  background: linear-gradient(135deg, var(--gold), #fff, var(--gold));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  background-size: 200% auto;
+  animation: shimmer 3s linear infinite;
+}
+.nav-links {
+  display: flex; align-items: center; gap: 32px;
+  list-style: none;
+}
+.nav-links a {
+  text-decoration: none; color: var(--gray-mid);
+  font-size: 0.9rem; letter-spacing: 1px; text-transform: uppercase;
+  transition: var(--transition); position: relative; font-weight: 500;
+}
+.nav-links a::after {
+  content: ''; position: absolute; bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--purple-glow));
+  transition: var(--transition);
+}
+.nav-links a:hover { color: var(--gold); }
+.nav-links a:hover::after { width: 100%; }
+.nav-actions {
+  display: flex; align-items: center; gap: 12px;
+}
+.btn-theme-toggle {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--gold); padding: 8px 12px; border-radius: 8px;
+  cursor: pointer; font-size: 1rem; transition: var(--transition);
+}
+.btn-theme-toggle:hover { background: var(--gold); color: var(--dark-bg); }
+.btn-nav-cta {
+  background: linear-gradient(135deg, var(--purple-mid), var(--blue-mid));
+  border: none; color: white; padding: 10px 22px;
+  border-radius: 10px; cursor: pointer; font-family: var(--font-body);
+  font-size: 0.9rem; font-weight: 600; letter-spacing: 1px;
+  transition: var(--transition); box-shadow: var(--shadow-purple);
+}
+.btn-nav-cta:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); background: linear-gradient(135deg, var(--gold), #f97316); color: var(--dark-bg); }
+.hamburger {
+  display: none; flex-direction: column; gap: 5px;
+  cursor: pointer; padding: 6px;
+}
+.hamburger span {
+  width: 26px; height: 2px;
+  background: var(--gold); border-radius: 2px;
+  transition: var(--transition);
+}
+.mobile-menu {
+  display: none; position: fixed; top: 70px; left: 0; right: 0;
+  background: rgba(5,7,20,0.97); backdrop-filter: blur(20px);
+  padding: 24px 5%; flex-direction: column; gap: 20px; z-index: 999;
+  border-bottom: 1px solid var(--glass-border);
+}
+.mobile-menu.open { display: flex; }
+.mobile-menu a {
+  text-decoration: none; color: var(--gray-light);
+  font-size: 1.1rem; font-weight: 500; letter-spacing: 1px;
+  padding: 10px 0; border-bottom: 1px solid var(--glass-border);
+  transition: var(--transition);
+}
+.mobile-menu a:hover { color: var(--gold); padding-left: 12px; }
+
+/* ============================================
+   HERO SECTION
+============================================ */
+#hero {
+  min-height: 100vh;
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  background: radial-gradient(ellipse at 20% 50%, rgba(44,27,105,0.6) 0%, transparent 60%),
+              radial-gradient(ellipse at 80% 50%, rgba(10,22,40,0.8) 0%, transparent 60%),
+              linear-gradient(180deg, #050714 0%, #080c20 50%, #0d1235 100%);
+}
+.hero-particles {
+  position: absolute; inset: 0; overflow: hidden; z-index: 0;
+}
+.particle {
+  position: absolute; border-radius: 50%;
+  animation: floatUp linear infinite;
+  opacity: 0;
+}
+@keyframes floatUp {
+  0% { transform: translateY(100vh) scale(0); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 0.5; }
+  100% { transform: translateY(-20vh) scale(1); opacity: 0; }
+}
+.hero-content {
+  position: relative; z-index: 2;
+  width: 100%; padding: 120px 5% 80px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+  align-items: center;
+}
+.hero-text { animation: slideInLeft 1s ease forwards; opacity: 0; animation-delay: 0.5s; }
+@keyframes slideInLeft { from { opacity: 0; transform: translateX(-60px); } to { opacity: 1; transform: translateX(0); } }
+@keyframes slideInRight { from { opacity: 0; transform: translateX(60px); } to { opacity: 1; transform: translateX(0); } }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--glass-bg-gold); border: 1px solid rgba(245,158,11,0.3);
+  padding: 8px 18px; border-radius: 99px;
+  font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+  color: var(--gold-light); margin-bottom: 24px;
+  animation: pulse-gold 2s ease-in-out infinite;
+}
+@keyframes pulse-gold { 0%,100% { box-shadow: 0 0 0 0 var(--gold-glow); } 50% { box-shadow: 0 0 0 8px transparent; } }
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 5vw, 5rem);
+  font-weight: 700; line-height: 1.1;
+  margin-bottom: 12px;
+}
+.hero-title .gold { background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-title .purple { background: linear-gradient(135deg, var(--purple-glow), #c4b5fd); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-subtitle {
+  font-family: var(--font-sinhala);
+  font-size: clamp(1rem, 2vw, 1.4rem);
+  color: var(--gray-mid); margin-bottom: 16px; line-height: 1.6;
+}
+.hero-desc {
+  font-size: 1rem; color: var(--gray-mid);
+  line-height: 1.8; margin-bottom: 36px; max-width: 480px;
+}
+.hero-cta-group { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--gold), #f97316);
+  border: none; color: var(--dark-bg); padding: 14px 32px;
+  border-radius: 12px; cursor: pointer; font-family: var(--font-body);
+  font-size: 1rem; font-weight: 700; letter-spacing: 1px;
+  transition: var(--transition); box-shadow: var(--shadow-gold);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-primary:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 12px 40px var(--gold-glow); }
+.btn-secondary {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--white); padding: 14px 32px;
+  border-radius: 12px; cursor: pointer; font-family: var(--font-body);
+  font-size: 1rem; font-weight: 600; letter-spacing: 1px;
+  transition: var(--transition); backdrop-filter: blur(10px);
+  text-decoration: none; display: inline-flex; align-items: center; gap: 8px;
+}
+.btn-secondary:hover { background: rgba(124,58,237,0.2); border-color: var(--purple-glow); transform: translateY(-4px); }
+.hero-stats {
+  display: flex; gap: 32px; margin-top: 40px;
+}
+.stat-item { text-align: center; }
+.stat-num {
+  font-family: var(--font-display); font-size: 2rem; font-weight: 700;
+  color: var(--gold);
+}
+.stat-label { font-size: 0.75rem; color: var(--gray-mid); letter-spacing: 1px; text-transform: uppercase; }
+.hero-visuals {
+  position: relative; animation: slideInRight 1s ease forwards; opacity: 0; animation-delay: 0.7s;
+}
+.hero-main-card {
+  position: relative; border-radius: 24px; overflow: hidden;
+  transform-style: preserve-3d; perspective: 1000px;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.6), var(--shadow-purple);
+  transition: var(--transition);
+}
+.hero-main-card:hover { transform: rotateY(-8deg) rotateX(4deg) scale(1.02); box-shadow: 0 60px 100px rgba(0,0,0,0.7), var(--shadow-gold); }
+.hero-main-card img {
+  width: 100%; height: 420px; object-fit: cover;
+  display: block; transition: transform 0.6s ease;
+}
+.hero-main-card:hover img { transform: scale(1.05); }
+.hero-card-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, rgba(5,7,20,0.9));
+  padding: 40px 24px 24px;
+}
+.hero-card-overlay h3 { font-family: var(--font-display); font-size: 1.6rem; color: white; margin-bottom: 4px; }
+.hero-card-overlay p { color: var(--gold-light); font-size: 0.85rem; }
+.hero-floating-cards {
+  position: absolute; top: -20px; right: -30px;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.mini-animal-card {
+  background: var(--glass-bg); backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border); border-radius: 16px;
+  padding: 12px; display: flex; align-items: center; gap: 10px;
+  animation: floatAnim 3s ease-in-out infinite;
+  transition: var(--transition); cursor: pointer; width: 160px;
+}
+.mini-animal-card:nth-child(2) { animation-delay: 0.5s; }
+.mini-animal-card:nth-child(3) { animation-delay: 1s; }
+.mini-animal-card:hover { background: var(--glass-bg-gold); border-color: var(--gold); transform: scale(1.05); }
+.mini-animal-card img { width: 44px; height: 44px; border-radius: 10px; object-fit: cover; }
+.mini-card-info .name { font-size: 0.85rem; font-weight: 600; color: white; }
+.mini-card-info .price { font-size: 0.75rem; color: var(--gold); }
+@keyframes floatAnim { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+
+/* ============================================
+   SECTION STYLES
+============================================ */
+section { padding: 100px 5%; }
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-tag {
+  display: inline-block;
+  background: var(--glass-bg-gold); border: 1px solid rgba(245,158,11,0.3);
+  color: var(--gold); padding: 6px 18px; border-radius: 99px;
+  font-size: 0.75rem; letter-spacing: 2px; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 700; line-height: 1.2; margin-bottom: 16px;
+}
+.section-title .accent { background: linear-gradient(135deg, var(--gold), var(--purple-glow)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.section-desc { color: var(--gray-mid); font-size: 1.05rem; max-width: 600px; margin: 0 auto; line-height: 1.8; }
+
+/* ============================================
+   CATEGORIES
+============================================ */
+#categories { background: var(--dark-bg2); }
+.categories-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 20px;
+}
+.category-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: 20px; padding: 28px 20px; text-align: center;
+  cursor: pointer; transition: var(--transition);
+  backdrop-filter: blur(10px); position: relative; overflow: hidden;
+}
+.category-card::before {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(124,58,237,0.1), rgba(245,158,11,0.1));
+  opacity: 0; transition: var(--transition);
+}
+.category-card:hover { transform: translateY(-8px); border-color: var(--gold); box-shadow: var(--shadow-gold); }
+.category-card:hover::before { opacity: 1; }
+.category-icon { font-size: 3rem; margin-bottom: 12px; display: block; }
+.category-name { font-size: 0.95rem; font-weight: 600; color: var(--white); letter-spacing: 0.5px; }
+.category-count { font-size: 0.75rem; color: var(--gold); margin-top: 4px; }
+
+/* ============================================
+   SEARCH
+============================================ */
+#search-section {
+  background: linear-gradient(135deg, var(--dark-bg3), var(--dark-bg));
+  padding: 60px 5%;
+}
+.search-container {
+  max-width: 900px; margin: 0 auto;
+}
+.search-box {
+  display: flex; align-items: center; gap: 12px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 8px 8px 8px 20px;
+  backdrop-filter: blur(20px); margin-bottom: 20px;
+  transition: var(--transition);
+}
+.search-box:focus-within { border-color: var(--gold); box-shadow: var(--shadow-gold); }
+.search-box i { color: var(--gold); font-size: 1.2rem; }
+.search-box input {
+  flex: 1; background: none; border: none; outline: none;
+  color: var(--white); font-family: var(--font-body); font-size: 1rem;
+  padding: 8px 0;
+}
+.search-box input::placeholder { color: var(--gray-mid); }
+.search-btn {
+  background: linear-gradient(135deg, var(--purple-mid), var(--blue-mid));
+  border: none; color: white; padding: 12px 24px; border-radius: 10px;
+  cursor: pointer; font-family: var(--font-body); font-weight: 600;
+  font-size: 0.9rem; transition: var(--transition);
+}
+.search-btn:hover { background: linear-gradient(135deg, var(--gold), #f97316); color: var(--dark-bg); }
+.filter-chips {
+  display: flex; gap: 10px; flex-wrap: wrap;
+}
+.chip {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--gray-mid); padding: 6px 16px; border-radius: 99px;
+  cursor: pointer; font-size: 0.82rem; letter-spacing: 0.5px;
+  transition: var(--transition);
+}
+.chip:hover, .chip.active { background: var(--gold); border-color: var(--gold); color: var(--dark-bg); font-weight: 600; }
+
+/* ============================================
+   ANIMAL GALLERY
+============================================ */
+#gallery { background: var(--dark-bg); }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 28px;
+}
+.animal-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: 24px; overflow: hidden;
+  transition: var(--transition); cursor: pointer;
+  transform-style: preserve-3d; perspective: 1000px;
+  animation: fadeInUp 0.6s ease forwards; opacity: 0;
+  backdrop-filter: blur(10px);
+}
+.animal-card:hover {
+  transform: translateY(-16px) rotateX(4deg);
+  border-color: var(--gold); box-shadow: var(--shadow-gold), 0 40px 60px rgba(0,0,0,0.4);
+}
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+.animal-card-img {
+  position: relative; overflow: hidden; height: 220px;
+}
+.animal-card-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  transition: transform 0.6s ease;
+}
+.animal-card:hover .animal-card-img img { transform: scale(1.1); }
+.card-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(5,7,20,0.8); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border); color: var(--gold);
+  padding: 4px 12px; border-radius: 99px; font-size: 0.72rem;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.card-status {
+  position: absolute; top: 12px; right: 12px;
+  padding: 4px 12px; border-radius: 99px; font-size: 0.7rem;
+  letter-spacing: 1px; font-weight: 600; text-transform: uppercase;
+}
+.status-wild { background: rgba(239,68,68,0.2); color: #ef4444; border: 1px solid rgba(239,68,68,0.3); }
+.status-domestic { background: rgba(34,197,94,0.2); color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
+.status-endangered { background: rgba(245,158,11,0.2); color: var(--gold); border: 1px solid rgba(245,158,11,0.3); }
+.animal-card-body { padding: 20px; }
+.animal-name { font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--white); margin-bottom: 2px; }
+.animal-scientific { font-size: 0.8rem; color: var(--purple-glow); font-style: italic; margin-bottom: 16px; }
+.animal-details { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.detail-item { display: flex; flex-direction: column; gap: 2px; }
+.detail-label { font-size: 0.68rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; }
+.detail-value { font-size: 0.85rem; color: var(--gray-mid); }
+.animal-fact {
+  background: rgba(124,58,237,0.1); border: 1px solid rgba(124,58,237,0.2);
+  border-radius: 10px; padding: 12px; margin-bottom: 16px;
+  font-size: 0.82rem; color: var(--gray-light); line-height: 1.6;
+}
+.animal-fact span { color: var(--purple-glow); font-weight: 600; }
+.card-actions { display: flex; gap: 10px; }
+.btn-view {
+  flex: 1; background: linear-gradient(135deg, var(--purple-mid), var(--blue-mid));
+  border: none; color: white; padding: 10px;
+  border-radius: 10px; cursor: pointer; font-family: var(--font-body);
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px;
+  transition: var(--transition); text-align: center;
+}
+.btn-view:hover { background: linear-gradient(135deg, var(--gold), #f97316); color: var(--dark-bg); transform: translateY(-2px); }
+.btn-wishlist {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--gray-mid); padding: 10px 14px; border-radius: 10px;
+  cursor: pointer; font-size: 1rem; transition: var(--transition);
+}
+.btn-wishlist:hover { color: #ef4444; border-color: #ef4444; background: rgba(239,68,68,0.1); }
+
+/* ============================================
+   MODAL - ANIMAL DETAIL
+============================================ */
+.modal-overlay {
+  position: fixed; inset: 0; z-index: 2000;
+  background: rgba(5,7,20,0.95); backdrop-filter: blur(20px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+  padding: 20px;
+}
+.modal-overlay.open { opacity: 1; pointer-events: all; }
+.modal-content {
+  background: linear-gradient(135deg, var(--dark-bg2), var(--dark-bg3));
+  border: 1px solid var(--glass-border);
+  border-radius: 28px; width: 100%; max-width: 900px;
+  max-height: 90vh; overflow-y: auto;
+  transform: scale(0.9); transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: var(--shadow-gold), var(--shadow-purple), 0 60px 120px rgba(0,0,0,0.8);
+}
+.modal-overlay.open .modal-content { transform: scale(1); }
+.modal-content::-webkit-scrollbar { width: 6px; }
+.modal-content::-webkit-scrollbar-track { background: transparent; }
+.modal-content::-webkit-scrollbar-thumb { background: var(--gold); border-radius: 3px; }
+.modal-header { position: relative; height: 360px; overflow: hidden; border-radius: 28px 28px 0 0; }
+.modal-header img {
+  width: 100%; height: 100%; object-fit: cover;
+  animation: kenBurns 8s ease-in-out infinite alternate;
+}
+@keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.modal-header-overlay {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(transparent, var(--dark-bg2));
+  padding: 60px 32px 32px;
+}
+.modal-animal-name { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; margin-bottom: 4px; }
+.modal-scientific { color: var(--purple-glow); font-style: italic; font-size: 1rem; }
+.modal-close {
+  position: absolute; top: 16px; right: 16px;
+  background: rgba(5,7,20,0.8); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border); color: white;
+  width: 44px; height: 44px; border-radius: 50%;
+  cursor: pointer; font-size: 1.2rem;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition); z-index: 10;
+}
+.modal-close:hover { background: #ef4444; border-color: #ef4444; transform: rotate(90deg); }
+.modal-body { padding: 32px; }
+.modal-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+.info-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 20px; backdrop-filter: blur(10px);
+}
+.info-card h4 { color: var(--gold); font-size: 0.8rem; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 12px; }
+.info-card p, .info-card li { color: var(--gray-light); font-size: 0.9rem; line-height: 1.7; }
+.info-card ul { list-style: none; padding: 0; }
+.info-card li::before { content: '▸ '; color: var(--gold); }
+.conservation-bar { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+.conservation-label { font-size: 0.85rem; color: var(--gray-mid); min-width: 80px; }
+.conservation-track { flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+.conservation-fill { height: 100%; border-radius: 4px; transition: width 1s ease; }
+.fill-lc { background: #22c55e; width: 90%; }
+.fill-vu { background: var(--gold); width: 55%; }
+.fill-en { background: #f97316; width: 35%; }
+.fill-cr { background: #ef4444; width: 15%; }
+.modal-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+
+/* ============================================
+   MARKETPLACE
+============================================ */
+#marketplace { background: var(--dark-bg2); }
+.marketplace-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 28px;
+}
+.listing-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: 24px; overflow: hidden; transition: var(--transition);
+  backdrop-filter: blur(10px); cursor: pointer;
+  animation: fadeInUp 0.6s ease forwards; opacity: 0;
+}
+.listing-card:hover { transform: translateY(-12px); border-color: var(--gold); box-shadow: var(--shadow-gold); }
+.listing-img { position: relative; height: 240px; overflow: hidden; }
+.listing-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
+.listing-card:hover .listing-img img { transform: scale(1.08); }
+.listing-price {
+  position: absolute; bottom: 12px; right: 12px;
+  background: linear-gradient(135deg, var(--gold), #f97316);
+  color: var(--dark-bg); font-family: var(--font-display);
+  font-size: 1.2rem; font-weight: 700; padding: 6px 16px;
+  border-radius: 10px; box-shadow: 0 4px 20px var(--gold-glow);
+}
+.listing-badge {
+  position: absolute; top: 12px; left: 12px;
+  background: rgba(5,7,20,0.85); backdrop-filter: blur(10px);
+  border: 1px solid var(--glass-border); color: var(--gold-light);
+  padding: 4px 12px; border-radius: 99px; font-size: 0.72rem;
+  letter-spacing: 1px; text-transform: uppercase;
+}
+.listing-body { padding: 20px; }
+.listing-name { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+.listing-meta { display: flex; gap: 16px; margin-bottom: 12px; }
+.listing-meta span { display: flex; align-items: center; gap: 5px; font-size: 0.82rem; color: var(--gray-mid); }
+.listing-meta i { color: var(--gold); }
+.listing-desc { font-size: 0.85rem; color: var(--gray-mid); line-height: 1.6; margin-bottom: 16px; }
+.listing-seller {
+  display: flex; align-items: center; gap: 10px; padding: 12px;
+  background: rgba(255,255,255,0.03); border-radius: 12px; margin-bottom: 16px;
+  border: 1px solid var(--glass-border);
+}
+.seller-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-mid), var(--blue-mid));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem; color: white; font-weight: 600;
+}
+.seller-name { font-size: 0.85rem; font-weight: 600; color: var(--white); }
+.seller-loc { font-size: 0.75rem; color: var(--gray-mid); }
+.listing-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.btn-buy-now {
+  background: linear-gradient(135deg, var(--gold), #f97316);
+  border: none; color: var(--dark-bg); padding: 11px;
+  border-radius: 10px; cursor: pointer; font-family: var(--font-body);
+  font-size: 0.85rem; font-weight: 700; letter-spacing: 0.5px;
+  transition: var(--transition); text-align: center;
+}
+.btn-buy-now:hover { transform: translateY(-2px); box-shadow: var(--shadow-gold); }
+.btn-whatsapp {
+  background: rgba(37,211,102,0.15); border: 1px solid rgba(37,211,102,0.3);
+  color: #25d366; padding: 11px; border-radius: 10px;
+  cursor: pointer; font-family: var(--font-body);
+  font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px;
+  transition: var(--transition); text-align: center;
+  display: flex; align-items: center; justify-content: center; gap: 6px;
+}
+.btn-whatsapp:hover { background: #25d366; color: white; transform: translateY(-2px); }
+.btn-contact-seller {
+  grid-column: 1/-1;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--white); padding: 10px;
+  border-radius: 10px; cursor: pointer; font-family: var(--font-body);
+  font-size: 0.82rem; font-weight: 600;
+  transition: var(--transition); text-align: center;
+}
+.btn-contact-seller:hover { border-color: var(--purple-glow); background: rgba(124,58,237,0.15); }
+
+/* ============================================
+   CHECKOUT MODAL
+============================================ */
+.checkout-form { display: flex; flex-direction: column; gap: 16px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font-size: 0.8rem; color: var(--gold); letter-spacing: 1px; text-transform: uppercase; }
+.form-group input, .form-group select, .form-group textarea {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  color: var(--white); padding: 12px 16px; border-radius: 10px;
+  font-family: var(--font-body); font-size: 0.9rem; outline: none;
+  transition: var(--transition);
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 3px var(--gold-glow); }
+.form-group select option { background: var(--dark-bg2); color: var(--white); }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.order-summary {
+  background: var(--glass-bg-gold); border: 1px solid rgba(245,158,11,0.2);
+  border-radius: 16px; padding: 20px; margin-bottom: 8px;
+}
+.order-line { display: flex; justify-content: space-between; padding: 6px 0; font-size: 0.9rem; color: var(--gray-light); }
+.order-line.total { border-top: 1px solid var(--glass-border); margin-top: 8px; padding-top: 12px; font-weight: 700; color: var(--gold); font-size: 1.1rem; }
+
+/* ============================================
+   ADMIN PANEL
+============================================ */
+#admin-panel {
+  position: fixed; inset: 0; z-index: 3000;
+  background: rgba(5,7,20,0.98); backdrop-filter: blur(30px);
+  display: none; flex-direction: column;
+}
+#admin-panel.open { display: flex; }
+.admin-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 20px 32px;
+  background: var(--glass-bg); border-bottom: 1px solid var(--glass-border);
+}
+.admin-title { font-family: var(--font-display); font-size: 1.8rem; color: var(--gold); }
+.admin-body {
+  display: flex; flex: 1; overflow: hidden;
+}
+.admin-sidebar {
+  width: 240px; padding: 24px 16px;
+  background: var(--dark-bg2); border-right: 1px solid var(--glass-border);
+  display: flex; flex-direction: column; gap: 4px;
+}
+.admin-nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 12px 16px; border-radius: 12px; cursor: pointer;
+  color: var(--gray-mid); font-size: 0.9rem; font-weight: 500;
+  transition: var(--transition);
+}
+.admin-nav-item:hover, .admin-nav-item.active { background: var(--glass-bg); color: var(--gold); }
+.admin-nav-item i { width: 20px; text-align: center; }
+.admin-main { flex: 1; padding: 32px; overflow-y: auto; }
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+.admin-section h2 { font-family: var(--font-display); font-size: 2rem; color: var(--gold); margin-bottom: 24px; }
+.admin-stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; margin-bottom: 32px; }
+.admin-stat-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 20px; text-align: center;
+}
+.admin-stat-num { font-family: var(--font-display); font-size: 2.2rem; color: var(--gold); }
+.admin-stat-label { font-size: 0.8rem; color: var(--gray-mid); text-transform: uppercase; letter-spacing: 1px; }
+.admin-table {
+  width: 100%; border-collapse: collapse;
+  background: var(--glass-bg); border-radius: 16px; overflow: hidden;
+}
+.admin-table th { background: rgba(245,158,11,0.1); color: var(--gold); padding: 14px 16px; text-align: left; font-size: 0.8rem; letter-spacing: 1px; text-transform: uppercase; }
+.admin-table td { padding: 14px 16px; border-bottom: 1px solid var(--glass-border); color: var(--gray-light); font-size: 0.9rem; }
+.admin-table tr:last-child td { border-bottom: none; }
+.admin-table tr:hover td { background: rgba(255,255,255,0.02); }
+.btn-admin-edit { background: rgba(124,58,237,0.2); border: 1px solid rgba(124,58,237,0.3); color: var(--purple-glow); padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; transition: var(--transition); }
+.btn-admin-delete { background: rgba(239,68,68,0.2); border: 1px solid rgba(239,68,68,0.3); color: #ef4444; padding: 6px 14px; border-radius: 8px; cursor: pointer; font-size: 0.8rem; transition: var(--transition); }
+.btn-admin-edit:hover { background: var(--purple-glow); color: white; }
+.btn-admin-delete:hover { background: #ef4444; color: white; }
+
+/* ============================================
+   CONTACT SECTION
+============================================ */
+#contact {
+  background: linear-gradient(135deg, var(--dark-bg3), var(--dark-bg2));
+}
+.contact-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 60px; align-items: center; }
+.contact-info h2 { font-family: var(--font-display); font-size: 2.5rem; font-weight: 700; margin-bottom: 16px; }
+.contact-info p { color: var(--gray-mid); line-height: 1.8; margin-bottom: 32px; }
+.contact-item {
+  display: flex; align-items: center; gap: 16px; margin-bottom: 20px;
+}
+.contact-icon {
+  width: 52px; height: 52px; border-radius: 14px;
+  background: linear-gradient(135deg, var(--purple-mid), var(--blue-mid));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.3rem; color: white; flex-shrink: 0;
+  transition: var(--transition);
+}
+.contact-item:hover .contact-icon { background: linear-gradient(135deg, var(--gold), #f97316); transform: scale(1.1); }
+.contact-text strong { display: block; font-size: 0.8rem; color: var(--gold); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 3px; }
+.contact-text span { color: var(--gray-light); font-size: 1rem; }
+.contact-cta-group { display: flex; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+.contact-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: 24px; padding: 40px; backdrop-filter: blur(20px);
+  box-shadow: var(--shadow-purple);
+}
+.contact-card h3 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 24px; }
+.btn-whatsapp-large {
+  width: 100%; background: linear-gradient(135deg, #25d366, #128c7e);
+  border: none; color: white; padding: 18px;
+  border-radius: 14px; cursor: pointer; font-family: var(--font-body);
+  font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
+  transition: var(--transition); display: flex; align-items: center;
+  justify-content: center; gap: 12px; margin-top: 8px;
+}
+.btn-whatsapp-large:hover { transform: translateY(-4px); box-shadow: 0 12px 40px rgba(37,211,102,0.4); }
+.btn-call-large {
+  width: 100%; background: linear-gradient(135deg, var(--blue-bright), var(--purple-mid));
+  border: none; color: white; padding: 18px;
+  border-radius: 14px; cursor: pointer; font-family: var(--font-body);
+  font-size: 1.1rem; font-weight: 700; letter-spacing: 1px;
+  transition: var(--transition); display: flex; align-items: center;
+  justify-content: center; gap: 12px; margin-top: 12px;
+}
+.btn-call-large:hover { transform: translateY(-4px); box-shadow: var(--shadow-blue); }
+
+/* ============================================
+   FOOTER
+============================================ */
+footer {
+  background: var(--dark-bg);
+  border-top: 1px solid var(--glass-border);
+  padding: 60px 5% 30px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px; margin-bottom: 48px;
+}
+.footer-brand p { color: var(--gray-mid); font-size: 0.9rem; line-height: 1.8; margin: 16px 0 24px; max-width: 280px; }
+.footer-socials { display: flex; gap: 10px; }
+.social-btn {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gray-mid); font-size: 1rem; cursor: pointer;
+  transition: var(--transition); text-decoration: none;
+}
+.social-btn:hover { background: var(--gold); color: var(--dark-bg); border-color: var(--gold); transform: translateY(-4px); }
+.footer-col h4 { font-size: 0.85rem; font-weight: 700; color: var(--gold); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.footer-col ul li a { text-decoration: none; color: var(--gray-mid); font-size: 0.88rem; transition: var(--transition); }
+.footer-col ul li a:hover { color: var(--gold); padding-left: 6px; }
+.footer-bottom {
+  border-top: 1px solid var(--glass-border); padding-top: 28px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 16px;
+}
+.footer-bottom p { color: var(--gray-mid); font-size: 0.85rem; }
+.footer-bottom .made-with { color: var(--gold); }
+
+/* ============================================
+   NOTIFICATION
+============================================ */
+.notification {
+  position: fixed; bottom: 24px; right: 24px; z-index: 5000;
+  background: var(--glass-bg); backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border); border-radius: 16px;
+  padding: 16px 20px; min-width: 280px; max-width: 360px;
+  transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+  box-shadow: var(--shadow-purple);
+}
+.notification.show { transform: translateX(0); }
+.notification.success { border-color: rgba(34,197,94,0.4); }
+.notification.error { border-color: rgba(239,68,68,0.4); }
+.notification-content { display: flex; align-items: flex-start; gap: 12px; }
+.notification-icon { font-size: 1.4rem; flex-shrink: 0; }
+.notification-text strong { display: block; color: var(--white); font-size: 0.9rem; margin-bottom: 3px; }
+.notification-text span { color: var(--gray-mid); font-size: 0.82rem; }
+
+/* ============================================
+   SCROLL TO TOP
+============================================ */
+.scroll-top {
+  position: fixed; bottom: 24px; left: 24px; z-index: 1000;
+  width: 48px; height: 48px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--purple-mid), var(--blue-mid));
+  border: 1px solid var(--glass-border);
+  color: white; font-size: 1.2rem; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: var(--transition); opacity: 0; pointer-events: none;
+  box-shadow: var(--shadow-purple);
+}
+.scroll-top.visible { opacity: 1; pointer-events: all; }
+.scroll-top:hover { background: linear-gradient(135deg, var(--gold), #f97316); transform: translateY(-4px); }
+
+/* ============================================
+   ORDER HISTORY
+============================================ */
+.order-card {
+  background: var(--glass-bg); border: 1px solid var(--glass-border);
+  border-radius: 16px; padding: 20px; margin-bottom: 16px;
+  display: flex; align-items: center; gap: 20px;
+  transition: var(--transition);
+}
+.order-card:hover { border-color: var(--gold); }
+.order-img { width: 80px; height: 80px; border-radius: 12px; object-fit: cover; }
+.order-info { flex: 1; }
+.order-name { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; }
+.order-date { font-size: 0.8rem; color: var(--gray-mid); margin-top: 3px; }
+.order-price { font-family: var(--font-display); font-size: 1.3rem; color: var(--gold); font-weight: 700; }
+.order-status { padding: 4px 12px; border-radius: 99px; font-size: 0.75rem; letter-spacing: 1px; font-weight: 600; }
+.status-confirmed { background: rgba(34,197,94,0.2); color: #22c55e; border: 1px solid rgba(34,197,94,0.3); }
+.status-pending { background: rgba(245,158,11,0.2); color: var(--gold); border: 1px solid rgba(245,158,11,0.3); }
+
+/* ============================================
+   RESPONSIVE
+============================================ */
+@media (max-width: 1024px) {
+  .hero-content { grid-template-columns: 1fr; padding: 120px 5% 60px; }
+  .hero-visuals { display: none; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .admin-stats-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 768px) {
+  .nav-links, .nav-actions .btn-nav-cta { display: none; }
+  .hamburger { display: flex; }
+  section { padding: 70px 5%; }
+  .gallery-grid, .marketplace-grid { grid-template-columns: 1fr; }
+  .modal-grid { grid-template-columns: 1fr; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .admin-sidebar { width: 200px; }
+  .admin-stats-grid { grid-template-columns: 1fr 1fr; }
+  .hero-stats { gap: 20px; }
+}
+@media (max-width: 480px) {
+  .nav-logo-text { font-size: 1.2rem; }
+  .hero-cta-group { flex-direction: column; }
+  .hero-stats { justify-content: space-around; }
+  .admin-body { flex-direction: column; }
+  .admin-sidebar { width: 100%; flex-direction: row; overflow-x: auto; }
+}
+
+/* ============================================
+   MISC UTILITIES
+============================================ */
+.hidden { display: none !important; }
+.glass-divider {
+  height: 1px; background: linear-gradient(90deg, transparent, var(--glass-border), transparent);
+  margin: 0; border: none;
+}
+.badge-new {
+  background: linear-gradient(135deg, var(--purple-bright), #7c3aed);
+  color: white; padding: 2px 8px; border-radius: 6px;
+  font-size: 0.65rem; font-weight: 700; letter-spacing: 0.5px;
+  text-transform: uppercase; margin-left: 6px; vertical-align: middle;
+}
+.text-gold { color: var(--gold); }
+.text-center { text-align: center; }
+.mt-4 { margin-top: 16px; }
+.mb-4 { margin-bottom: 16px; }
+</style>
+</head>
+<body>
+
+<!-- Custom Cursor -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- Loading Screen -->
+<div id="loading-screen">
+  <div class="loading-paw">🐾</div>
+  <div class="loading-logo">Mathra Animal</div>
+  <p style="color:var(--gray-mid);font-size:0.85rem;letter-spacing:2px;">PREMIUM ANIMAL MARKETPLACE</p>
+  <div class="loading-bar-wrap">
+    <div class="loading-bar"></div>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav id="navbar">
+  <a href="#hero" class="nav-logo">
+    <div class="nav-logo-icon">🦁</div>
+    <span class="nav-logo-text">Mathra Animal</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#categories">Categories</a></li>
+    <li><a href="#gallery">Animals</a></li>
+    <li><a href="#marketplace">Marketplace</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="nav-actions">
+    <button class="btn-theme-toggle" id="themeToggle" title="Toggle Theme">☀️</button>
+    <button class="btn-nav-cta" onclick="openAdmin()">🛡️ Admin</button>
+    <button class="btn-nav-cta" onclick="document.getElementById('orderHistoryModal').classList.add('open')" style="background:linear-gradient(135deg,var(--gold),#f97316);color:var(--dark-bg)">📋 Orders</button>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#categories" onclick="toggleMenu()">🐾 Categories</a>
+  <a href="#gallery" onclick="toggleMenu()">🦁 Animals</a>
+  <a href="#marketplace" onclick="toggleMenu()">🛒 Marketplace</a>
+  <a href="#contact" onclick="toggleMenu()">📞 Contact</a>
+  <a href="#" onclick="openAdmin();toggleMenu()">🛡️ Admin Dashboard</a>
+  <a href="#" onclick="document.getElementById('orderHistoryModal').classList.add('open');toggleMenu()">📋 My Orders</a>
+</div>
+
+<!-- ============ HERO ============ -->
+<section id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-content">
+    <div class="hero-text">
+      <div class="hero-badge">🌟 Sri Lanka's #1 Animal Marketplace</div>
+      <h1 class="hero-title">
+        <span class="gold">Mathra</span><br>
+        <span class="purple">Animal</span><br>
+        <span style="font-size:0.55em;color:var(--gray-light);font-weight:300">Premium Wildlife Marketplace</span>
+      </h1>
+      <p class="hero-subtitle">සතුන් මිලදී ගන්න, ගවේශනය කරන්න</p>
+      <p class="hero-desc">Buy and explore amazing animals from Sri Lanka's most trusted premium marketplace. Exotic, domestic, and wild animals available with verified sellers.</p>
+      <div class="hero-cta-group">
+        <a href="#gallery" class="btn-primary">🦁 Explore Animals</a>
+        <a href="#marketplace" class="btn-secondary">🛒 Browse Market</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="stat-num" data-count="150">0</div><div class="stat-label">Animals</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="500">0</div><div class="stat-label">Happy Buyers</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="50">0</div><div class="stat-label">Sellers</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="5">0</div><div class="stat-label">Years</div></div>
+      </div>
+    </div>
+    <div class="hero-visuals">
+      <div class="hero-main-card">
+        <img src="https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=1280&q=85" alt="Lion" loading="lazy">
+        <div class="hero-card-overlay">
+          <h3>African Lion</h3>
+          <p>Panthera leo • King of the Savannah</p>
+        </div>
+      </div>
+      <div class="hero-floating-cards">
+        <div class="mini-animal-card" onclick="scrollToSection('marketplace')">
+          <img src="https://images.unsplash.com/photo-1456926631375-92c8ce872def?w=640&q=80" alt="Leopard">
+          <div class="mini-card-info"><div class="name">Leopard</div><div class="price">Rs. 2,500,000</div></div>
+        </div>
+        <div class="mini-animal-card" onclick="scrollToSection('marketplace')">
+          <img src="https://images.unsplash.com/photo-1612459284270-d831c8c9e9bc?w=640&q=80" alt="Peacock">
+          <div class="mini-card-info"><div class="name">Peacock</div><div class="price">Rs. 85,000</div></div>
+        </div>
+        <div class="mini-animal-card" onclick="scrollToSection('marketplace')">
+          <img src="https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=640&q=80" alt="Parrot">
+          <div class="mini-card-info"><div class="name">Arabian Horse</div><div class="price">Rs. 1,200,000</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="glass-divider">
+
+<!-- ============ CATEGORIES ============ -->
+<section id="categories">
+  <div class="section-header">
+    <div class="section-tag">Browse By Type</div>
+    <h2 class="section-title">Animal <span class="accent">Categories</span></h2>
+    <p class="section-desc">ශ්‍රේණිගත කොටස් – Explore animals across different categories</p>
+  </div>
+  <div class="categories-grid">
+    <div class="category-card" onclick="filterByCategory('Mammals')">
+      <span class="category-icon">🦁</span>
+      <div class="category-name">Mammals</div>
+      <div class="category-count">8 Animals</div>
+    </div>
+    <div class="category-card" onclick="filterByCategory('Birds')">
+      <span class="category-icon">🦅</span>
+      <div class="category-name">Birds</div>
+      <div class="category-count">4 Animals</div>
+    </div>
+    <div class="category-card" onclick="filterByCategory('Reptiles')">
+      <span class="category-icon">🦎</span>
+      <div class="category-name">Reptiles</div>
+      <div class="category-count">3 Animals</div>
+    </div>
+    <div class="category-card" onclick="filterByCategory('Aquatic')">
+      <span class="category-icon">🐠</span>
+      <div class="category-name">Aquatic Animals</div>
+      <div class="category-count">3 Animals</div>
+    </div>
+    <div class="category-card" onclick="filterByCategory('Wild')">
+      <span class="category-icon">🌿</span>
+      <div class="category-name">Wild Animals</div>
+      <div class="category-count">10 Animals</div>
+    </div>
+    <div class="category-card" onclick="filterByCategory('Domestic')">
+      <span class="category-icon">🏠</span>
+      <div class="category-name">Domestic Animals</div>
+      <div class="category-count">5 Animals</div>
+    </div>
+  </div>
+</section>
+
+<hr class="glass-divider">
+
+<!-- ============ SEARCH ============ -->
+<section id="search-section">
+  <div class="search-container">
+    <div class="search-box">
+      <i class="fa fa-search"></i>
+      <input type="text" id="searchInput" placeholder="සතුන් සොයන්න / Search animals..." oninput="liveSearch(this.value)">
+      <button class="search-btn" onclick="liveSearch(document.getElementById('searchInput').value)">Search</button>
+    </div>
+    <div class="filter-chips">
+      <div class="chip active" onclick="filterChip(this,'all')">All Animals</div>
+      <div class="chip" onclick="filterChip(this,'Mammals')">Mammals</div>
+      <div class="chip" onclick="filterChip(this,'Birds')">Birds</div>
+      <div class="chip" onclick="filterChip(this,'Wild')">Wild</div>
+      <div class="chip" onclick="filterChip(this,'Domestic')">Domestic</div>
+      <div class="chip" onclick="filterByPrice(0,100000)">Under Rs.100K</div>
+      <div class="chip" onclick="filterByPrice(100000,500000)">Rs.100K–500K</div>
+      <div class="chip" onclick="filterByPrice(500000,99999999)">Rs.500K+</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALLERY ============ -->
+<section id="gallery">
+  <div class="section-header">
+    <div class="section-tag">🌍 Wildlife Showcase</div>
+    <h2 class="section-title">Amazing <span class="accent">Animals</span></h2>
+    <p class="section-desc">ශ්‍රේෂ්ඨ සතුන් – Discover the world's most incredible creatures</p>
+  </div>
+  <div class="gallery-grid" id="galleryGrid">
+    <!-- Cards generated by JS -->
+  </div>
+</section>
+
+<hr class="glass-divider">
+
+<!-- ============ MARKETPLACE ============ -->
+<section id="marketplace">
+  <div class="section-header">
+    <div class="section-tag">🛒 Buy Now</div>
+    <h2 class="section-title">Animal <span class="accent">Marketplace</span></h2>
+    <p class="section-desc">සත්ත්ව වෙළඳසල – Buy from verified sellers across Sri Lanka</p>
+  </div>
+  <div class="marketplace-grid" id="marketplaceGrid">
+    <!-- Listings generated by JS -->
+  </div>
+</section>
+
+<hr class="glass-divider">
+
+<!-- ============ CONTACT ============ -->
+<section id="contact">
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="section-tag">📞 Get In Touch</div>
+      <h2 style="font-family:var(--font-display);font-size:2.5rem;font-weight:700;margin:16px 0">Contact <span style="background:linear-gradient(135deg,var(--gold),var(--purple-glow));-webkit-background-clip:text;-webkit-text-fill-color:transparent">Mathra Animal</span></h2>
+      <p style="color:var(--gray-mid);line-height:1.8;margin-bottom:32px">අපව සම්බන්ධ කර ගන්න – We're here to help you find your perfect animal companion. Available 7 days a week.</p>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fa fa-phone"></i></div>
+        <div class="contact-text"><strong>Phone / WhatsApp</strong><span>0783756055</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fa fa-map-marker-alt"></i></div>
+        <div class="contact-text"><strong>Location</strong><span>Sri Lanka 🇱🇰</span></div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><i class="fa fa-clock"></i></div>
+        <div class="contact-text"><strong>Hours</strong><span>Daily 8AM – 9PM</span></div>
+      </div>
+      <div class="contact-cta-group">
+        <a href="https://wa.me/94783756055" target="_blank" class="btn-primary"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+        <a href="tel:0783756055" class="btn-secondary"><i class="fa fa-phone"></i> Call Now</a>
+      </div>
+    </div>
+    <div class="contact-card">
+      <h3 style="font-family:var(--font-display)">Send Us a Message <span class="badge-new">NEW</span></h3>
+      <div class="checkout-form" id="contactForm">
+        <div class="form-group"><label>Your Name / ඔබේ නම</label><input type="text" placeholder="Enter your full name"></div>
+        <div class="form-group"><label>Phone Number / දුරකතන අංකය</label><input type="tel" placeholder="07X XXX XXXX"></div>
+        <div class="form-group"><label>Subject / විෂය</label>
+          <select>
+            <option>Animal Inquiry / සතෙකු ගැන</option>
+            <option>Purchase / මිලදී ගැනීම</option>
+            <option>Sell Animal / සතෙකු විකිණීම</option>
+            <option>General / සාමාන්‍ය</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Message / පණිවිඩය</label><textarea rows="4" placeholder="Write your message here..."></textarea></div>
+        <button class="btn-primary" style="width:100%;justify-content:center" onclick="sendContactForm()"><i class="fa fa-paper-plane"></i> Send Message / පණිවිඩය යවන්න</button>
+        <button class="btn-whatsapp-large" onclick="window.open('https://wa.me/94783756055','_blank')">
+          <i class="fab fa-whatsapp" style="font-size:1.4rem"></i>
+          Chat on WhatsApp
+        </button>
+        <button class="btn-call-large" onclick="window.location.href='tel:0783756055'">
+          <i class="fa fa-phone"></i>
+          Call 0783756055
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="nav-logo" style="display:flex;align-items:center;gap:12px;margin-bottom:8px">
+        <div class="nav-logo-icon">🦁</div>
+        <span class="nav-logo-text" style="font-size:1.4rem">Mathra Animal</span>
+      </div>
+      <p>Sri Lanka's most trusted premium animal marketplace. Connecting animal lovers with verified sellers island-wide. | ශ්‍රී ලංකාවේ #1 සත්ත්ව වෙළඳසල</p>
+      <div class="footer-socials">
+        <a href="https://wa.me/94783756055" target="_blank" class="social-btn"><i class="fab fa-whatsapp"></i></a>
+        <a href="tel:0783756055" class="social-btn"><i class="fa fa-phone"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-facebook-f"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-instagram"></i></a>
+        <a href="#" class="social-btn"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Animals</h4>
+      <ul>
+        <li><a href="#gallery">All Animals</a></li>
+        <li><a href="#categories">Mammals</a></li>
+        <li><a href="#categories">Birds</a></li>
+        <li><a href="#categories">Wild Animals</a></li>
+        <li><a href="#categories">Domestic</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Marketplace</h4>
+      <ul>
+        <li><a href="#marketplace">Buy Animals</a></li>
+        <li><a href="#contact">Sell Animals</a></li>
+        <li><a href="#marketplace">Listings</a></li>
+        <li><a href="#contact">Get Verified</a></li>
+        <li><a href="#" onclick="openAdmin()">Admin Panel</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <ul>
+        <li><a href="tel:0783756055">📞 0783756055</a></li>
+        <li><a href="https://wa.me/94783756055" target="_blank">💬 WhatsApp</a></li>
+        <li><a href="#contact">📧 Message Us</a></li>
+        <li><a href="#contact">📍 Sri Lanka</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>Mathra Animal © 2026 · All Rights Reserved · <span class="made-with">🇱🇰 Made in Sri Lanka</span></p>
+    <p style="color:var(--gray-mid);font-size:0.82rem">Privacy Policy · Terms of Service · Sitemap</p>
+  </div>
+</footer>
+
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<!-- Notification -->
+<div class="notification" id="notification">
+  <div class="notification-content">
+    <span class="notification-icon" id="notifIcon">✅</span>
+    <div class="notification-text">
+      <strong id="notifTitle">Success!</strong>
+      <span id="notifMsg">Action completed.</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ANIMAL DETAIL MODAL ============ -->
+<div class="modal-overlay" id="animalModal">
+  <div class="modal-content">
+    <div class="modal-header" id="modalHeader">
+      <img id="modalImg" src="" alt="">
+      <button class="modal-close" onclick="closeModal('animalModal')">✕</button>
+      <div class="modal-header-overlay">
+        <h2 class="modal-animal-name" id="modalName">Animal Name</h2>
+        <p class="modal-scientific" id="modalScientific">Scientific name</p>
+      </div>
+    </div>
+    <div class="modal-body">
+      <div class="modal-grid">
+        <div class="info-card">
+          <h4>📍 Habitat & Origin</h4>
+          <p id="modalHabitat">Habitat info...</p>
+        </div>
+        <div class="info-card">
+          <h4>🍖 Diet & Food</h4>
+          <p id="modalFood">Diet info...</p>
+        </div>
+        <div class="info-card">
+          <h4>⏳ Lifespan & Biology</h4>
+          <p id="modalLifespan">Lifespan info...</p>
+        </div>
+        <div class="info-card">
+          <h4>🌍 Country of Origin</h4>
+          <p id="modalCountry">Country info...</p>
+        </div>
+        <div class="info-card" style="grid-column:1/-1">
+          <h4>🔬 Behavior & Facts</h4>
+          <p id="modalFacts">Behavior info...</p>
+        </div>
+        <div class="info-card" style="grid-column:1/-1">
+          <h4>🌱 Conservation Status</h4>
+          <div class="conservation-bar">
+            <span class="conservation-label" id="modalConserv">Least Concern</span>
+            <div class="conservation-track"><div class="conservation-fill" id="conservFill"></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-actions">
+        <button class="btn-primary" onclick="buyAnimalFromModal()"><i class="fa fa-shopping-cart"></i> Buy This Animal</button>
+        <button class="btn-secondary" onclick="window.open('https://wa.me/94783756055','_blank')"><i class="fab fa-whatsapp"></i> Ask on WhatsApp</button>
+        <button class="btn-secondary" onclick="closeModal('animalModal')"><i class="fa fa-times"></i> Close</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ CHECKOUT MODAL ============ -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal-content" style="max-width:620px">
+    <div style="padding:32px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px">
+        <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--gold)">🛒 Checkout</h2>
+        <button class="modal-close" style="position:static;transform:none" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+      <div class="order-summary" id="checkoutSummary">
+        <div class="order-line"><span>Animal</span><span id="checkoutAnimal">-</span></div>
+        <div class="order-line"><span>Price</span><span id="checkoutPrice">-</span></div>
+        <div class="order-line"><span>Delivery</span><span>Rs. 2,500</span></div>
+        <div class="order-line total"><span>Total</span><span id="checkoutTotal">-</span></div>
+      </div>
+      <div class="checkout-form">
+        <div class="form-row">
+          <div class="form-group"><label>Full Name / සම්පූර්ණ නම</label><input type="text" id="buyerName" placeholder="Your name"></div>
+          <div class="form-group"><label>Phone / දුරකතනය</label><input type="tel" id="buyerPhone" placeholder="07X XXX XXXX"></div>
+        </div>
+        <div class="form-group"><label>Address / ලිපිනය</label><input type="text" id="buyerAddress" placeholder="Your delivery address"></div>
+        <div class="form-row">
+          <div class="form-group"><label>City / නගරය</label><input type="text" id="buyerCity" placeholder="Colombo"></div>
+          <div class="form-group"><label>Payment</label>
+            <select id="paymentMethod">
+              <option>Cash on Delivery</option>
+              <option>Bank Transfer</option>
+              <option>Online Payment</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn-primary" style="width:100%;justify-content:center;padding:16px;font-size:1.05rem" onclick="confirmOrder()">✅ Confirm Order / ඇණවුම තහවුරු කරන්න</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ORDER HISTORY MODAL ============ -->
+<div class="modal-overlay" id="orderHistoryModal">
+  <div class="modal-content" style="max-width:700px">
+    <div style="padding:32px">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:28px">
+        <h2 style="font-family:var(--font-display);font-size:2rem;color:var(--gold)">📋 Order History</h2>
+        <button class="modal-close" style="position:static;transform:none" onclick="closeModal('orderHistoryModal')">✕</button>
+      </div>
+      <div id="orderList">
+        <div style="text-align:center;padding:60px 0;color:var(--gray-mid)">
+          <div style="font-size:3rem;margin-bottom:16px">📭</div>
+          <p>No orders yet. Start shopping!</p>
+          <button class="btn-primary" style="margin-top:16px" onclick="closeModal('orderHistoryModal');scrollToSection('marketplace')">Browse Marketplace</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ ADMIN PANEL ============ -->
+<div id="admin-panel">
+  <div class="admin-header">
+    <div class="admin-title">🛡️ Mathra Animal Admin</div>
+    <div style="display:flex;gap:12px;align-items:center">
+      <span style="color:var(--gray-mid);font-size:0.85rem">Welcome, Admin</span>
+      <button class="modal-close" style="position:static;transform:none" onclick="closeAdmin()">✕</button>
+    </div>
+  </div>
+  <div class="admin-body">
+    <div class="admin-sidebar">
+      <div class="admin-nav-item active" onclick="showAdminSection('dashboard',this)"><i class="fa fa-chart-bar"></i> Dashboard</div>
+      <div class="admin-nav-item" onclick="showAdminSection('manageAnimals',this)"><i class="fa fa-paw"></i> Animals</div>
+      <div class="admin-nav-item" onclick="showAdminSection('manageListings',this)"><i class="fa fa-store"></i> Listings</div>
+      <div class="admin-nav-item" onclick="showAdminSection('manageOrders',this)"><i class="fa fa-receipt"></i> Orders</div>
+      <div class="admin-nav-item" onclick="showAdminSection('addAnimal',this)"><i class="fa fa-plus-circle"></i> Add Animal</div>
+    </div>
+    <div class="admin-main">
+
+      <!-- Dashboard -->
+      <div class="admin-section active" id="dashboard">
+        <h2>📊 Dashboard Overview</h2>
+        <div class="admin-stats-grid">
+          <div class="admin-stat-card"><div class="admin-stat-num">15</div><div class="admin-stat-label">Animals</div></div>
+          <div class="admin-stat-card"><div class="admin-stat-num" id="adminListingCount">8</div><div class="admin-stat-label">Listings</div></div>
+          <div class="admin-stat-card"><div class="admin-stat-num" id="adminOrderCount">0</div><div class="admin-stat-label">Orders</div></div>
+          <div class="admin-stat-card"><div class="admin-stat-num">Rs.12M</div><div class="admin-stat-label">Total Value</div></div>
+        </div>
+        <div style="background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:16px;padding:28px">
+          <h3 style="font-family:var(--font-display);color:var(--gold);margin-bottom:20px">Recent Activity</h3>
+          <div id="adminActivity">
+            <p style="color:var(--gray-mid);text-align:center;padding:20px">No recent activity</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Manage Animals -->
+      <div class="admin-section" id="manageAnimals">
+        <h2>🦁 Manage Animals</h2>
+        <table class="admin-table">
+          <thead><tr><th>#</th><th>Name</th><th>Category</th><th>Status</th><th>Actions</th></tr></thead>
+          <tbody id="adminAnimalTable"></tbody>
+        </table>
+      </div>
+
+      <!-- Manage Listings -->
+      <div class="admin-section" id="manageListings">
+        <h2>🛒 Manage Listings</h2>
+        <table class="admin-table">
+          <thead><tr><th>Animal</th><th>Price</th><th>Seller</th><th>Location</th><th>Actions</th></tr></thead>
+          <tbody id="adminListingTable"></tbody>
+        </table>
+      </div>
+
+      <!-- Orders -->
+      <div class="admin-section" id="manageOrders">
+        <h2>📋 Orders</h2>
+        <div id="adminOrderList"><p style="color:var(--gray-mid);text-align:center;padding:40px">No orders yet</p></div>
+      </div>
+
+      <!-- Add Animal -->
+      <div class="admin-section" id="addAnimal">
+        <h2>➕ Add New Animal</h2>
+        <div style="background:var(--glass-bg);border:1px solid var(--glass-border);border-radius:20px;padding:32px;max-width:600px">
+          <div class="checkout-form">
+            <div class="form-row">
+              <div class="form-group"><label>Animal Name</label><input type="text" id="newAnimalName" placeholder="e.g. Bengal Tiger"></div>
+              <div class="form-group"><label>Scientific Name</label><input type="text" id="newAnimalSci" placeholder="e.g. Panthera tigris tigris"></div>
+            </div>
+            <div class="form-row">
+              <div class="form-group"><label>Category</label>
+                <select id="newAnimalCat">
+                  <option>Mammals</option><option>Birds</option><option>Reptiles</option><option>Aquatic</option><option>Wild</option><option>Domestic</option>
+                </select>
+              </div>
+              <div class="form-group"><label>Status</label>
+                <select id="newAnimalStatus">
+                  <option value="wild">Wild</option><option value="domestic">Domestic</option><option value="endangered">Endangered</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group"><label>Habitat</label><input type="text" id="newAnimalHabitat" placeholder="e.g. Tropical Forests, Asia"></div>
+            <div class="form-row">
+              <div class="form-group"><label>Lifespan</label><input type="text" id="newAnimalLifespan" placeholder="e.g. 10-15 years"></div>
+              <div class="form-group"><label>Country</label><input type="text" id="newAnimalCountry" placeholder="e.g. India, Bangladesh"></div>
+            </div>
+            <div class="form-group"><label>Food / Diet</label><input type="text" id="newAnimalFood" placeholder="e.g. Carnivore - Deer, Boar"></div>
+            <div class="form-group"><label>Interesting Fact</label><textarea rows="3" id="newAnimalFact" placeholder="Write an interesting fact..."></textarea></div>
+            <div class="form-group"><label>Image URL</label><input type="url" id="newAnimalImg" placeholder="https://..."></div>
+            <div class="form-row">
+              <div class="form-group"><label>Price (Rs.)</label><input type="number" id="newAnimalPrice" placeholder="500000"></div>
+              <div class="form-group"><label>Conservation</label>
+                <select id="newAnimalConserv">
+                  <option value="lc">Least Concern</option><option value="vu">Vulnerable</option><option value="en">Endangered</option><option value="cr">Critically Endangered</option>
+                </select>
+              </div>
+            </div>
+            <button class="btn-primary" style="width:100%;justify-content:center" onclick="addNewAnimal()">➕ Add Animal to Database</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// ============================================
+// ANIMAL DATA
+// ============================================
+let animals = [
+  {
+    id: 1, name: "African Lion", sinhala: "සිංහයා", scientific: "Panthera leo",
+    category: "Mammals", status: "wild",
+    img: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=640&q=80",
+    habitat: "African Savannah, Grasslands, Open Woodlands",
+    food: "Carnivore – Zebra, Wildebeest, Buffalo, Warthog",
+    lifespan: "10–14 years (wild), up to 20 years (captivity)",
+    country: "Sub-Saharan Africa, Small population in India",
+    fact: "Lions are the only truly social big cats, living in groups called prides of up to 30 individuals. Males are famous for their majestic manes.",
+    conservation: "vu", price: 5000000
+  },
+  {
+    id: 2, name: "Bengal Tiger", sinhala: "වෙල් ව්‍යාඝ්‍රයා", scientific: "Panthera tigris tigris",
+    category: "Mammals", status: "endangered",
+    img: "https://images.unsplash.com/photo-1561731216-c3a4d99437d5?w=640&q=80",
+    habitat: "Tropical and Subtropical Forests, Grasslands of India",
+    food: "Carnivore – Deer, Wild Boar, Buffalo, Gaur",
+    lifespan: "8–10 years (wild), up to 25 years (captivity)",
+    country: "India, Bangladesh, Nepal, Bhutan, Myanmar",
+    fact: "No two tigers have the same stripe pattern — it's as unique as a human fingerprint. Tigers are powerful swimmers and love water.",
+    conservation: "en", price: 8000000
+  },
+  {
+    id: 3, name: "Asian Elephant", sinhala: "ඇතා", scientific: "Elephas maximus",
+    category: "Mammals", status: "endangered",
+    img: "https://images.unsplash.com/photo-1557050543-4d5f4e07ef46?w=640&q=80",
+    habitat: "Tropical Forests, Grasslands, Scrublands of Asia",
+    food: "Herbivore – Grasses, Bark, Roots, Leaves, Fruit",
+    lifespan: "48–70 years",
+    country: "India, Sri Lanka, Thailand, Indonesia, Myanmar",
+    fact: "Asian elephants have the largest brain of any land animal. They mourn their dead, demonstrate self-awareness, and display advanced problem-solving skills.",
+    conservation: "en", price: 15000000
+  },
+  {
+    id: 4, name: "Leopard", sinhala: "දිවියා", scientific: "Panthera pardus",
+    category: "Mammals", status: "wild",
+    img: "https://images.unsplash.com/photo-1456926631375-92c8ce872def?w=640&q=80",
+    habitat: "Rainforests, Mountains, Grasslands, Deserts",
+    food: "Carnivore – Antelope, Monkeys, Rodents, Birds",
+    lifespan: "12–17 years",
+    country: "Africa, Sri Lanka, India, China, Russia",
+    fact: "Leopards are the most secretive of all big cats. They are strong climbers and often drag prey weighing twice their body weight up into trees.",
+    conservation: "vu", price: 2500000
+  },
+  {
+    id: 5, name: "Spotted Deer", sinhala: "මුව", scientific: "Axis axis",
+    category: "Mammals", status: "wild",
+    img: "https://images.unsplash.com/photo-1484406566174-9da000fda645?w=640&q=80",
+    habitat: "Deciduous Forests, Grasslands, Floodplains",
+    food: "Herbivore – Grasses, Fallen Fruits, Leaves, Flowers",
+    lifespan: "8–14 years",
+    country: "India, Sri Lanka, Nepal",
+    fact: "Spotted deer have an unusual antler cycle — males can have velvet antlers, hard antlers, or no antlers simultaneously within the same herd at any time.",
+    conservation: "lc", price: 75000
+  },
+  {
+    id: 6, name: "European Rabbit", sinhala: "හාවා", scientific: "Oryctolagus cuniculus",
+    category: "Domestic", status: "domestic",
+    img: "https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=640&q=80",
+    habitat: "Meadows, Fields, Forests, Gardens, Home",
+    food: "Herbivore – Grass, Hay, Vegetables, Pellets",
+    lifespan: "8–12 years (domestic)",
+    country: "Worldwide (Domesticated)",
+    fact: "Rabbits are crepuscular — most active at dawn and dusk. They perform joyful jumps and twists called 'binkies' when they're happy.",
+    conservation: "lc", price: 5000
+  },
+  {
+    id: 7, name: "Arabian Horse", sinhala: "අශ්වයා", scientific: "Equus caballus",
+    category: "Domestic", status: "domestic",
+    img: "https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=640&q=80",
+    habitat: "Grasslands, Stables, Farms, Open Plains",
+    food: "Herbivore – Grass, Hay, Oats, Apples, Carrots",
+    lifespan: "25–35 years",
+    country: "Arabian Peninsula (Origin), Worldwide",
+    fact: "The Arabian horse is one of the oldest and most recognizable horse breeds in the world, known for their distinctive dished face and high tail carriage.",
+    conservation: "lc", price: 1200000
+  },
+  {
+    id: 8, name: "Golden Retriever", sinhala: "බල්ලා", scientific: "Canis lupus familiaris",
+    category: "Domestic", status: "domestic",
+    img: "https://images.unsplash.com/photo-1552053831-71594a27632d?w=640&q=80",
+    habitat: "Homes, Farms, Urban Environments",
+    food: "Omnivore – Commercial Dog Food, Meat, Vegetables",
+    lifespan: "10–12 years",
+    country: "Scotland (Origin), Worldwide",
+    fact: "Golden Retrievers were originally bred as gun dogs to retrieve waterfowl. They are one of the most popular family dogs due to their gentle, patient nature.",
+    conservation: "lc", price: 25000
+  },
+  {
+    id: 9, name: "Persian Cat", sinhala: "පූසා", scientific: "Felis catus",
+    category: "Domestic", status: "domestic",
+    img: "https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=640&q=80",
+    habitat: "Indoor Homes, Urban Apartments",
+    food: "Carnivore – Commercial Cat Food, Fish, Chicken",
+    lifespan: "12–17 years",
+    country: "Persia/Iran (Origin), Worldwide",
+    fact: "Cats can rotate their ears 180 degrees and have a specialized 'third eyelid' for eye protection. They spend about 70% of their lives sleeping.",
+    conservation: "lc", price: 15000
+  },
+  {
+    id: 10, name: "Indian Peacock", sinhala: "මොණරා", scientific: "Pavo cristatus",
+    category: "Birds", status: "wild",
+    img: "https://images.unsplash.com/photo-1612459284270-d831c8c9e9bc?w=640&q=80",
+    habitat: "Deciduous Forests, Farmlands, Near Water",
+    food: "Omnivore – Berries, Grains, Insects, Small Reptiles",
+    lifespan: "15–20 years",
+    country: "India (National Bird), Sri Lanka, Myanmar",
+    fact: "The male peacock's spectacular tail feathers (called a 'train') can be up to 6 feet long and contain iridescent eye-spots. Only males have the colorful plumage.",
+    conservation: "lc", price: 85000
+  },
+  {
+    id: 11, name: "Bald Eagle", sinhala: "රාජාලියා", scientific: "Haliaeetus leucocephalus",
+    category: "Birds", status: "wild",
+    img: "https://images.unsplash.com/photo-1611689342806-0863700ce1e4?w=640&q=80",
+    habitat: "Near Large Open Water – Lakes, Coasts, Rivers",
+    food: "Carnivore – Fish (primary), Small Mammals, Waterfowl",
+    lifespan: "20–30 years (wild)",
+    country: "North America (USA National Bird)",
+    fact: "Bald Eagles build the largest bird nests in North America — up to 10 feet wide and 20 feet deep. Their eyesight is 4-8 times stronger than humans.",
+    conservation: "lc", price: 500000
+  },
+  {
+    id: 12, name: "Scarlet Macaw", sinhala: "රෝස ගිරවා", scientific: "Ara macao",
+    category: "Birds", status: "wild",
+    img: "https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=640&q=80",
+    habitat: "Humid Evergreen Forests of Central & South America",
+    food: "Herbivore – Seeds, Nuts, Fruits, Nectar, Clay",
+    lifespan: "40–50 years (up to 75 in captivity)",
+    country: "Mexico, Central America, South America",
+    fact: "Scarlet Macaws are monogamous and mate for life. They have a specialized tongue with a bone inside that helps them manipulate food.",
+    conservation: "lc", price: 350000
+  },
+  {
+    id: 13, name: "Barn Owl", sinhala: "බකමූණා", scientific: "Tyto alba",
+    category: "Birds", status: "wild",
+    img: "https://images.unsplash.com/photo-1543549049-9fbcc3cd9003?w=640&q=80",
+    habitat: "Farmlands, Grasslands, Open Country, Old Buildings",
+    food: "Carnivore – Mice, Voles, Shrews, Small Birds",
+    lifespan: "4 years (wild), up to 25 years (captivity)",
+    country: "Worldwide (Most Widespread Bird Species)",
+    fact: "Barn owls can locate prey in total darkness by sound alone. Their heart-shaped face acts as a directional microphone, funneling sounds to their offset ears.",
+    conservation: "lc", price: 65000
+  },
+  {
+    id: 14, name: "Golden Snub-nosed Monkey", sinhala: "වදුරා", scientific: "Rhinopithecus roxellana",
+    category: "Mammals", status: "endangered",
+    img: "https://images.unsplash.com/photo-1540573133985-87b6da6d54a9?w=640&q=80",
+    habitat: "Temperate Forests at High Altitudes in China",
+    food: "Herbivore – Lichen, Bark, Buds, Leaves, Fruits",
+    lifespan: "20–25 years",
+    country: "China (Sichuan, Gansu, Hubei, Guizhou)",
+    fact: "Golden Snub-nosed Monkeys live in the coldest habitat of any non-human primate. Their stunning golden-orange fur provides insulation against harsh mountain winters.",
+    conservation: "en", price: 3500000
+  },
+  {
+    id: 15, name: "Giant Panda", sinhala: "පෑන්ඩා", scientific: "Ailuropoda melanoleuca",
+    category: "Mammals", status: "endangered",
+    img: "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=640&q=80",
+    habitat: "Temperate Broadleaf Forests, Bamboo Forests",
+    food: "Herbivore – 99% Bamboo, occasionally Fish or Honey",
+    lifespan: "14–20 years (wild), up to 30 years (captivity)",
+    country: "China (Sichuan, Shaanxi, Gansu Provinces)",
+    fact: "Giant pandas have a 'pseudo thumb' — a modified wrist bone — to help grip bamboo. They must eat 12–38 kg of bamboo daily to sustain themselves.",
+    conservation: "vu", price: 50000000
+  }
+];
+
+// ============================================
+// MARKETPLACE LISTINGS
+// ============================================
+let listings = [
+  { id:1, animalId:1, animal:"African Lion", img:"https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=640&q=80", price:5000000, seller:"Dilshan Perera", sellerInit:"D", location:"Colombo", desc:"Majestic 3-year-old male African lion, CITES certified. Raised in captivity, accustomed to humans. Full health records available.", badge:"CITES Certified" },
+  { id:2, animalId:10, animal:"Indian Peacock", img:"https://images.unsplash.com/photo-1612459284270-d831c8c9e9bc?w=640&q=80", price:85000, seller:"Kasun Jayawardena", sellerInit:"K", location:"Kandy", desc:"Beautiful adult male peacock with stunning full-color tail display. Perfect for gardens and estates. Healthy and well-fed.", badge:"Featured" },
+  { id:3, animalId:7, animal:"Arabian Horse", img:"https://images.unsplash.com/photo-1553284965-83fd3e82fa5a?w=640&q=80", price:1200000, seller:"Roshan Silva", sellerInit:"R", location:"Gampaha", desc:"Pure Arabian horse, 5 years old, trained and gentle. Ideal for racing or leisure riding. Includes saddle and equipment.", badge:"Premium" },
+  { id:4, animalId:8, animal:"Golden Retriever", img:"https://images.unsplash.com/photo-1552053831-71594a27632d?w=640&q=80", price:25000, seller:"Amaya Fernando", sellerInit:"A", location:"Negombo", desc:"Purebred Golden Retriever puppy, 8 weeks old. Vaccinated, dewormed, microchipped. Family-friendly and playful.", badge:"Vaccinated" },
+  { id:5, animalId:12, animal:"Scarlet Macaw", img:"https://images.unsplash.com/photo-1552728089-57bdde30beb3?w=640&q=80", price:350000, seller:"Nimal Wickramasinghe", sellerInit:"N", location:"Matara", desc:"Hand-raised Scarlet Macaw, 2 years old. Speaks 15 words. CITES permit included. Comes with large cage.", badge:"Hand-Raised" },
+  { id:6, animalId:9, animal:"Persian Cat", img:"https://images.unsplash.com/photo-1513360371669-4adf3dd7dff8?w=640&q=80", price:15000, seller:"Sachini Rathnayake", sellerInit:"S", location:"Kurunegala", desc:"Gorgeous pure white Persian kitten, 10 weeks old. First vaccinations done. Very affectionate and calm temperament.", badge:"Pure Breed" },
+  { id:7, animalId:5, animal:"Spotted Deer", img:"https://images.unsplash.com/photo-1484406566174-9da000fda645?w=640&q=80", price:75000, seller:"Tharaka Bandara", sellerInit:"T", location:"Anuradhapura", desc:"Male spotted deer with impressive antlers. Used to human presence, eats from hand. Large enclosure required.", badge:"Wildlife" },
+  { id:8, animalId:6, animal:"Holland Lop Rabbit", img:"https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308?w=640&q=80", price:5000, seller:"Dinusha Pathirana", sellerInit:"D", location:"Galle", desc:"Adorable Holland Lop rabbit, 3 months old. Very friendly, litter-box trained. Comes with cage and accessories.", badge:"Pet-Friendly" }
+];
+
+let orders = [];
+let currentBuyItem = null;
+let activeFilter = 'all';
+let currentAnimals = [...animals];
+
+// ============================================
+// INIT
+// ============================================
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loading-screen').style.opacity = '0';
+    setTimeout(() => document.getElementById('loading-screen').style.display = 'none', 800);
+  }, 2400);
+  createParticles();
+  renderGallery(animals);
+  renderMarketplace(listings);
+  populateAdminTables();
+  animateCounters();
+});
+
+// ============================================
+// CURSOR
+// ============================================
+const cursor = document.getElementById('cursor');
+const cursorRing = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    cursorRing.style.left = e.clientX + 'px';
+    cursorRing.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.addEventListener('mousedown', () => { cursor.style.transform = 'translate(-50%,-50%) scale(0.7)'; });
+document.addEventListener('mouseup', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; });
+
+// ============================================
+// PARTICLES
+// ============================================
+function createParticles() {
+  const container = document.getElementById('particles');
+  const colors = ['var(--gold)','var(--purple-glow)','rgba(30,58,138,0.8)','rgba(255,255,255,0.4)'];
+  for(let i = 0; i < 60; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 1;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      animation-duration:${Math.random()*15+8}s;
+      animation-delay:${Math.random()*10}s;
+    `;
+    container.appendChild(p);
+  }
+}
+
+// ============================================
+// NAVBAR
+// ============================================
+window.addEventListener('scroll', () => {
+  const nav = document.getElementById('navbar');
+  nav.classList.toggle('scrolled', window.scrollY > 60);
+  document.getElementById('scrollTop').classList.toggle('visible', window.scrollY > 400);
+});
+
+function toggleMenu() {
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// ============================================
+// THEME
+// ============================================
+document.getElementById('themeToggle').addEventListener('click', () => {
+  const html = document.documentElement;
+  const isDark = html.getAttribute('data-theme') === 'dark';
+  html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+  document.getElementById('themeToggle').textContent = isDark ? '🌙' : '☀️';
+});
+
+// ============================================
+// COUNTER ANIMATION
+// ============================================
+function animateCounters() {
+  document.querySelectorAll('[data-count]').forEach(el => {
+    const target = parseInt(el.getAttribute('data-count'));
+    let count = 0;
+    const step = Math.ceil(target / 60);
+    const timer = setInterval(() => {
+      count = Math.min(count + step, target);
+      el.textContent = count + (target >= 100 ? '+' : '');
+      if(count >= target) clearInterval(timer);
+    }, 30);
+  });
+}
+
+// ============================================
+// GALLERY RENDER
+// ============================================
+function renderGallery(data) {
+  const grid = document.getElementById('galleryGrid');
+  grid.innerHTML = '';
+  if(!data.length) {
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:80px 0;color:var(--gray-mid)"><div style="font-size:3rem;margin-bottom:16px">🔍</div><p>No animals found. Try a different search.</p></div>';
+    return;
+  }
+  data.forEach((a, i) => {
+    const statusLabel = { wild:'Wild', domestic:'Domestic', endangered:'Endangered' }[a.status];
+    const card = document.createElement('div');
+    card.className = 'animal-card';
+    card.style.animationDelay = `${i * 0.08}s`;
+    card.innerHTML = `
+      <div class="animal-card-img">
+        <img src="${a.img}" alt="${a.name}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x220/0d1235/gold?text=${encodeURIComponent(a.name)}'">
+        <div class="card-badge">${a.category}</div>
+        <div class="card-status status-${a.status}">${statusLabel}</div>
+      </div>
+      <div class="animal-card-body">
+        <h3 class="animal-name">${a.name} <span style="font-size:0.6em;color:var(--gray-mid)">${a.sinhala||''}</span></h3>
+        <p class="animal-scientific">${a.scientific}</p>
+        <div class="animal-details">
+          <div class="detail-item"><span class="detail-label">Habitat</span><span class="detail-value">${a.habitat.split(',')[0]}</span></div>
+          <div class="detail-item"><span class="detail-label">Food</span><span class="detail-value">${a.food.split('–')[0].trim()}</span></div>
+          <div class="detail-item"><span class="detail-label">Lifespan</span><span class="detail-value">${a.lifespan}</span></div>
+          <div class="detail-item"><span class="detail-label">Origin</span><span class="detail-value">${a.country.split(',')[0]}</span></div>
+        </div>
+        <div class="animal-fact"><span>💡 Fact:</span> ${a.fact.substring(0,100)}...</div>
+        <div class="card-actions">
+          <button class="btn-view" onclick="openAnimalModal(${a.id})">View Details</button>
+          <button class="btn-wishlist" onclick="toggleWishlist(this)">🤍</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ============================================
+// MARKETPLACE RENDER
+// ============================================
+function renderMarketplace(data) {
+  const grid = document.getElementById('marketplaceGrid');
+  grid.innerHTML = '';
+  data.forEach((l, i) => {
+    const card = document.createElement('div');
+    card.className = 'listing-card';
+    card.style.animationDelay = `${i * 0.1}s`;
+    card.innerHTML = `
+      <div class="listing-img">
+        <img src="${l.img}" alt="${l.animal}" loading="lazy" onerror="this.src='https://via.placeholder.com/400x240/0d1235/gold?text=${encodeURIComponent(l.animal)}'">
+        <div class="listing-price">Rs. ${l.price.toLocaleString()}</div>
+        <div class="listing-badge">${l.badge}</div>
+      </div>
+      <div class="listing-body">
+        <h3 class="listing-name">${l.animal}</h3>
+        <div class="listing-meta">
+          <span><i class="fa fa-map-marker-alt"></i> ${l.location}</span>
+          <span><i class="fa fa-tag"></i> Rs. ${l.price.toLocaleString()}</span>
+        </div>
+        <p class="listing-desc">${l.desc}</p>
+        <div class="listing-seller">
+          <div class="seller-avatar">${l.sellerInit}</div>
+          <div>
+            <div class="seller-name">${l.seller}</div>
+            <div class="seller-loc">📍 ${l.location}, Sri Lanka</div>
+          </div>
+        </div>
+        <div class="listing-actions">
+          <button class="btn-buy-now" onclick="startCheckout(${l.id})">🛒 Buy Now</button>
+          <a href="https://wa.me/94783756055?text=Hello! I'm interested in buying ${encodeURIComponent(l.animal)} listed for Rs.${l.price.toLocaleString()}" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+          <button class="btn-contact-seller" onclick="showNotif('📞 Connecting...','Redirecting to contact seller','success')">📞 Contact Seller</button>
+        </div>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+// ============================================
+// ANIMAL MODAL
+// ============================================
+let currentModalAnimal = null;
+function openAnimalModal(id) {
+  const a = animals.find(x => x.id === id);
+  if(!a) return;
+  currentModalAnimal = a;
+  document.getElementById('modalImg').src = a.img;
+  document.getElementById('modalName').textContent = `${a.name} ${a.sinhala ? '/ '+a.sinhala : ''}`;
+  document.getElementById('modalScientific').textContent = a.scientific;
+  document.getElementById('modalHabitat').textContent = a.habitat;
+  document.getElementById('modalFood').textContent = a.food;
+  document.getElementById('modalLifespan').textContent = a.lifespan;
+  document.getElementById('modalCountry').textContent = a.country;
+  document.getElementById('modalFacts').textContent = a.fact;
+  document.getElementById('modalConserv').textContent = {lc:'Least Concern',vu:'Vulnerable',en:'Endangered',cr:'Critically Endangered'}[a.conservation];
+  const fill = document.getElementById('conservFill');
+  fill.className = 'conservation-fill fill-' + a.conservation;
+  document.getElementById('animalModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function buyAnimalFromModal() {
+  if(!currentModalAnimal) return;
+  closeModal('animalModal');
+  const listing = listings.find(l => l.animalId === currentModalAnimal.id);
+  if(listing) { startCheckout(listing.id); }
+  else { showNotif('📩 Inquiry Sent','Contact us via WhatsApp for this animal','success'); }
+}
+
+// ============================================
+// CHECKOUT
+// ============================================
+function startCheckout(listingId) {
+  const l = listings.find(x => x.id === listingId);
+  if(!l) return;
+  currentBuyItem = l;
+  document.getElementById('checkoutAnimal').textContent = l.animal;
+  document.getElementById('checkoutPrice').textContent = 'Rs. ' + l.price.toLocaleString();
+  document.getElementById('checkoutTotal').textContent = 'Rs. ' + (l.price + 2500).toLocaleString();
+  document.getElementById('checkoutModal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function confirmOrder() {
+  const name = document.getElementById('buyerName').value.trim();
+  const phone = document.getElementById('buyerPhone').value.trim();
+  const address = document.getElementById('buyerAddress').value.trim();
+  if(!name || !phone || !address) { showNotif('⚠️ Missing Info','Please fill all required fields','error'); return; }
+  const order = {
+    id: Date.now(), animal: currentBuyItem.animal, img: currentBuyItem.img,
+    price: currentBuyItem.price, buyer: name, phone, address,
+    date: new Date().toLocaleDateString('en-LK'), status: 'confirmed',
+    payment: document.getElementById('paymentMethod').value
+  };
+  orders.push(order);
+  closeModal('checkoutModal');
+  document.body.style.overflow = '';
+  showNotif('✅ Order Confirmed!', `Your ${order.animal} order has been placed!`, 'success');
+  updateOrderHistory();
+  document.getElementById('adminOrderCount').textContent = orders.length;
+  addAdminActivity(`New order: ${order.animal} by ${name}`);
+  // Reset form
+  ['buyerName','buyerPhone','buyerAddress','buyerCity'].forEach(id => document.getElementById(id).value = '');
+}
+
+// ============================================
+// ORDER HISTORY
+// ============================================
+function updateOrderHistory() {
+  const list = document.getElementById('orderList');
+  if(!orders.length) return;
+  list.innerHTML = orders.map(o => `
+    <div class="order-card">
+      <img src="${o.img}" class="order-img" alt="${o.animal}" onerror="this.style.display='none'">
+      <div class="order-info">
+        <div class="order-name">${o.animal}</div>
+        <div class="order-date">${o.date} · ${o.payment}</div>
+        <div style="font-size:0.8rem;color:var(--gray-mid);margin-top:2px">📦 ${o.address}</div>
+      </div>
+      <div style="text-align:right">
+        <div class="order-price">Rs. ${o.price.toLocaleString()}</div>
+        <div class="order-status status-${o.status}" style="margin-top:6px">${o.status}</div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ============================================
+// SEARCH & FILTER
+// ============================================
+function liveSearch(q) {
+  q = q.toLowerCase();
+  const filtered = animals.filter(a =>
+    a.name.toLowerCase().includes(q) ||
+    a.scientific.toLowerCase().includes(q) ||
+    a.category.toLowerCase().includes(q) ||
+    (a.sinhala||'').includes(q)
+  );
+  renderGallery(filtered);
+  scrollToSection('gallery');
+}
+function filterByCategory(cat) {
+  const filtered = animals.filter(a => a.category === cat || a.status === cat.toLowerCase());
+  renderGallery(filtered);
+  scrollToSection('gallery');
+  showNotif('🔍 Filtered','Showing '+cat+' animals','success');
+}
+function filterChip(el, val) {
+  document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  if(val === 'all') { renderGallery(animals); return; }
+  filterByCategory(val);
+}
+function filterByPrice(min, max) {
+  const filtered = listings.filter(l => l.price >= min && l.price <= max);
+  renderMarketplace(filtered);
+  scrollToSection('marketplace');
+  showNotif('💰 Price Filter','Showing listings in range','success');
+}
+
+// ============================================
+// WISHLIST
+// ============================================
+function toggleWishlist(btn) {
+  btn.textContent = btn.textContent === '🤍' ? '❤️' : '🤍';
+  const msg = btn.textContent === '❤️' ? 'Added to wishlist!' : 'Removed from wishlist';
+  showNotif(btn.textContent === '❤️' ? '❤️ Saved' : '🤍 Removed', msg, 'success');
+}
+
+// ============================================
+// MODAL HELPERS
+// ============================================
+function closeModal(id) {
+  document.getElementById(id).classList.remove('open');
+  document.body.style.overflow = '';
+}
+document.querySelectorAll('.modal-overlay').forEach(m => {
+  m.addEventListener('click', e => { if(e.target === m) { m.classList.remove('open'); document.body.style.overflow = ''; } });
+});
+
+// ============================================
+// NOTIFICATION
+// ============================================
+let notifTimer;
+function showNotif(title, msg, type='success') {
+  const n = document.getElementById('notification');
+  document.getElementById('notifTitle').textContent = title;
+  document.getElementById('notifMsg').textContent = msg;
+  document.getElementById('notifIcon').textContent = type === 'success' ? '✅' : '⚠️';
+  n.className = 'notification show ' + type;
+  clearTimeout(notifTimer);
+  notifTimer = setTimeout(() => { n.classList.remove('show'); }, 3500);
+}
+
+// ============================================
+// SCROLL HELPER
+// ============================================
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if(el) el.scrollIntoView({ behavior:'smooth', block:'start' });
+}
+
+// ============================================
+// CONTACT FORM
+// ============================================
+function sendContactForm() {
+  showNotif('📩 Message Sent!','We\'ll contact you within 24 hours','success');
+}
+
+// ============================================
+// ADMIN
+// ============================================
+function openAdmin() {
+  document.getElementById('admin-panel').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeAdmin() {
+  document.getElementById('admin-panel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function showAdminSection(id, el) {
+  document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.admin-nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  el.classList.add('active');
+}
+function populateAdminTables() {
+  const animalTbody = document.getElementById('adminAnimalTable');
+  animalTbody.innerHTML = animals.map(a => `
+    <tr>
+      <td>${a.id}</td>
+      <td>${a.name}</td>
+      <td>${a.category}</td>
+      <td><span class="card-status status-${a.status}" style="padding:2px 10px">${a.status}</span></td>
+      <td style="display:flex;gap:8px;padding:12px 16px">
+        <button class="btn-admin-edit" onclick="showNotif('✏️ Edit Mode','Edit functionality ready','success')">Edit</button>
+        <button class="btn-admin-delete" onclick="deleteAnimalAdmin(${a.id})">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+
+  const listingTbody = document.getElementById('adminListingTable');
+  listingTbody.innerHTML = listings.map(l => `
+    <tr>
+      <td>${l.animal}</td>
+      <td>Rs. ${l.price.toLocaleString()}</td>
+      <td>${l.seller}</td>
+      <td>${l.location}</td>
+      <td style="display:flex;gap:8px;padding:12px 16px">
+        <button class="btn-admin-edit" onclick="showNotif('✏️ Edit','Listing editing ready','success')">Edit</button>
+        <button class="btn-admin-delete" onclick="deleteListing(${l.id})">Delete</button>
+      </td>
+    </tr>
+  `).join('');
+}
+function deleteAnimalAdmin(id) {
+  animals = animals.filter(a => a.id !== id);
+  renderGallery(animals);
+  populateAdminTables();
+  showNotif('🗑️ Deleted','Animal removed from database','success');
+  addAdminActivity('Animal deleted (ID: '+id+')');
+}
+function deleteListing(id) {
+  listings = listings.filter(l => l.id !== id);
+  renderMarketplace(listings);
+  populateAdminTables();
+  document.getElementById('adminListingCount').textContent = listings.length;
+  showNotif('🗑️ Deleted','Listing removed','success');
+}
+function addAdminActivity(msg) {
+  const div = document.getElementById('adminActivity');
+  const item = document.createElement('div');
+  item.style.cssText = 'padding:10px 0;border-bottom:1px solid var(--glass-border);color:var(--gray-light);font-size:0.88rem';
+  item.innerHTML = `<span style="color:var(--gold)">▸</span> ${msg} <span style="color:var(--gray-mid);font-size:0.75rem;float:right">${new Date().toLocaleTimeString()}</span>`;
+  if(div.querySelector('p')) div.innerHTML = '';
+  div.prepend(item);
+}
+function addNewAnimal() {
+  const name = document.getElementById('newAnimalName').value.trim();
+  if(!name) { showNotif('⚠️ Missing','Please enter animal name','error'); return; }
+  const newA = {
+    id: animals.length + 100,
+    name, scientific: document.getElementById('newAnimalSci').value,
+    category: document.getElementById('newAnimalCat').value,
+    status: document.getElementById('newAnimalStatus').value,
+    img: document.getElementById('newAnimalImg').value || 'https://via.placeholder.com/400x300/0d1235/gold?text='+encodeURIComponent(name),
+    habitat: document.getElementById('newAnimalHabitat').value,
+    food: document.getElementById('newAnimalFood').value,
+    lifespan: document.getElementById('newAnimalLifespan').value,
+    country: document.getElementById('newAnimalCountry').value,
+    fact: document.getElementById('newAnimalFact').value,
+    conservation: document.getElementById('newAnimalConserv').value,
+    price: parseInt(document.getElementById('newAnimalPrice').value) || 100000
+  };
+  animals.push(newA);
+  renderGallery(animals);
+  populateAdminTables();
+  showNotif('✅ Animal Added!', `${name} added to database`, 'success');
+  addAdminActivity('New animal added: ' + name);
+  ['newAnimalName','newAnimalSci','newAnimalHabitat','newAnimalFood','newAnimalLifespan','newAnimalCountry','newAnimalFact','newAnimalImg','newAnimalPrice'].forEach(id => document.getElementById(id).value = '');
+}
+
+// ============================================
+// INTERSECTION OBSERVER - ANIMATIONS
+// ============================================
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if(entry.isIntersecting) {
+      entry.target.style.animationPlayState = 'running';
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.animal-card, .listing-card').forEach(card => {
+  card.style.animationPlayState = 'paused';
+  observer.observe(card);
+});
+
+// Re-observe on render
+const galleryObserver = new MutationObserver(() => {
+  document.querySelectorAll('.animal-card, .listing-card').forEach(card => {
+    if(!card.dataset.observed) {
+      card.dataset.observed = true;
+      card.style.animationPlayState = 'paused';
+      observer.observe(card);
+    }
+  });
+});
+galleryObserver.observe(document.getElementById('galleryGrid'), { childList: true });
+galleryObserver.observe(document.getElementById('marketplaceGrid'), { childList: true });
+
+// ============================================
+// PARALLAX
+// ============================================
+window.addEventListener('scroll', () => {
+  const scrolled = window.scrollY;
+  const hero = document.querySelector('.hero-content');
+  if(hero) hero.style.transform = `translateY(${scrolled * 0.2}px)`;
+});
+
+// ============================================
+// KEYBOARD SHORTCUTS
+// ============================================
+document.addEventListener('keydown', e => {
+  if(e.key === 'Escape') {
+    document.querySelectorAll('.modal-overlay.open').forEach(m => m.classList.remove('open'));
+    document.getElementById('admin-panel').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+});
+</script>
+</body>
+</html>
